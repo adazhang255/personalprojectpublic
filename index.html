@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260710-05-9ed98a3"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Coach Companion</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/719055fef2a85d14.editing_sdk.js" integrity="sha512-kFqrdGgIiTOsu307feB5Cy3JVP9IayftsmCIZ0csxYBGuBmJQPhyvcnmKR8F0fTW97h5s1gAvz3SumI8zJ6OxQ=="></script>
+  <script src="/_sdk/0179d719c431a79e.data_sdk.js" integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="></script>
+  <style>
+    body { font-family: 'Work Sans', sans-serif; }
+    h1,h2,h3 { font-family: 'Fraunces', serif; }
+    .cal-day { aspect-ratio: 1 / 1; }
+    .toast { transition: opacity .3s, transform .3s; }
+    .fade-in { animation: fadeIn .45s ease both; }
+    .rise-in { animation: riseIn .5s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+    @keyframes riseIn { from { opacity:0; transform: translateY(14px) scale(.98);} to {opacity:1; transform:none;} }
+    input[type="range"] { accent-color: #f59e0b; }
+    .focus-active { outline: 2px solid #f59e0b; outline-offset: 1px; transform: translateY(-1px); }
+    .chip-active { outline: 2px solid #f59e0b; outline-offset: 1px; }
+    .momentum-ring { transition: stroke-dashoffset 1s cubic-bezier(.16,1,.3,1); }
+    select option { color: #111; }
+
+    /* ---- Coach avatar ---- */
+    .coach-bob { animation: bob 4s ease-in-out infinite; transform-origin: 50% 90%; }
+    @keyframes bob { 0%,100%{ transform: translateY(0) rotate(0);} 50%{ transform: translateY(-5px) rotate(-1deg);} }
+    .coach-eye { animation: blink 5.5s infinite; transform-origin: center; }
+    @keyframes blink { 0%,92%,100%{ transform: scaleY(1);} 96%{ transform: scaleY(0.1);} }
+    .coach-wake { animation: wake .7s cubic-bezier(.16,1,.3,1); }
+    @keyframes wake { 0%{ transform: scale(.9) translateY(8px); opacity:.5;} 60%{ transform: scale(1.04);} 100%{ transform: scale(1); opacity:1;} }
+    .coach-halo { animation: haloPulse 3.5s ease-in-out infinite; }
+    @keyframes haloPulse { 0%,100%{ opacity:.35; transform: scale(1);} 50%{ opacity:.6; transform: scale(1.06);} }
+    .bubble-in { animation: bubbleIn .4s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes bubbleIn { from{ opacity:0; transform: translateY(6px) scale(.96);} to{ opacity:1; transform:none;} }
+    .typing-dot { animation: typing 1.2s infinite ease-in-out; }
+    .typing-dot:nth-child(2){ animation-delay:.2s; }
+    .typing-dot:nth-child(3){ animation-delay:.4s; }
+    @keyframes typing { 0%,60%,100%{ opacity:.25; transform: translateY(0);} 30%{ opacity:1; transform: translateY(-3px);} }
+    .speech-tail::after {
+      content:''; position:absolute; left:34px; bottom:-9px;
+      border-width:10px 9px 0 9px; border-style:solid;
+      border-color: var(--tail) transparent transparent transparent;
+    }
+  </style>
+  <script src="/_sdk/9432170dbd2ae0df.resizing_sdk.js" type="text/javascript" integrity="sha512-FeT+58sb1f9ejWPWFjCbJvTT+SDwGV+ngrHUnlO7TWEOoqwOLj6p256kO3vOL7DIWl1cIgrobiof8v2bOigwPg=="></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen w-full text-stone-200" style="background: linear-gradient(rgb(15, 20, 25) 0%, rgb(26, 21, 18) 100%);">
+  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6"><!-- Header -->
+   <header data-template-id="header-section" class="canva-header rounded-2xl overflow-hidden shadow-lg mb-6 border border-white/5" style="background: rgb(28, 25, 23);">
+    <div class="grid md:grid-cols-2 items-stretch">
+     <div class="p-8 flex flex-col justify-center">
+      <h1 data-template-id="app-title" class="canva-text leading-tight" style="color: rgb(251, 191, 36); font-weight: 600; font-style: normal; font-size: 32px;">Career Coach Companion</h1>
+      <p data-template-id="app-tagline" class="canva-text mt-3" style="color: rgb(168, 162, 158); font-weight: 400; font-style: normal; font-size: 16px;">After each meeting, your coach appears under the calendar to check in — tell them how it went and get instant, personalized feedback.</p>
+     </div><img data-template-id="hero-image" loading="lazy" class="canva-image w-full h-56 md:h-full object-cover" src="https://images.pexels.com/photos/30215681/pexels-photo-30215681.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="A woman focused on her laptop at a desk with dim lighting, working late at night">
+    </div>
+   </header><!-- Coaching Snapshot -->
+   <section data-template-id="snapshot-section" class="canva-section grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6" style="background: transparent;">
+    <div data-template-id="snap-momentum" class="canva-card rounded-xl p-5 shadow-sm border border-white/5 flex items-center gap-4" style="background: rgb(28, 25, 23);">
+     <div class="shrink-0 relative w-14 h-14">
+      <svg viewBox="0 0 36 36" class="w-14 h-14 -rotate-90"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#3f3f46" stroke-width="3"></circle> <circle id="momentum-ring" class="momentum-ring" cx="18" cy="18" r="15.9" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100"></circle>
+      </svg><span id="momentum-num" class="absolute inset-0 flex items-center justify-center text-sm font-bold text-white">0</span>
+     </div>
+     <div>
+      <p data-template-id="snap-momentum-label" class="canva-text font-semibold" style="color: rgb(231, 229, 228); font-weight: 600; font-style: normal; font-size: 14px;">Momentum score</p>
+      <p data-template-id="snap-momentum-sub" class="canva-text text-xs" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 12px;">Based on your recent activity</p>
+     </div>
+    </div>
+    <div data-template-id="snap-reflections" class="canva-card rounded-xl p-5 shadow-sm border border-white/5 flex items-center gap-4" style="background: rgb(28, 25, 23);">
+     <div class="shrink-0 w-12 h-12 rounded-full bg-rose-500/15 flex items-center justify-center text-rose-300">
+      <i data-lucide="notebook-pen" style="width:22px;height:22px;"></i>
+     </div>
+     <div>
+      <p data-template-id="snap-reflections-label" class="canva-text font-semibold" style="color: rgb(231, 229, 228); font-weight: 600; font-style: normal; font-size: 14px;">Reflections logged</p>
+      <p id="reflections-num" class="text-2xl font-bold text-white">0</p>
+     </div>
+    </div>
+    <div data-template-id="snap-streak" class="canva-card rounded-xl p-5 shadow-sm border border-white/5 flex items-center gap-4" style="background: rgb(28, 25, 23);">
+     <div class="shrink-0 w-12 h-12 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-300">
+      <i data-lucide="flame" style="width:22px;height:22px;"></i>
+     </div>
+     <div>
+      <p data-template-id="snap-streak-label" class="canva-text font-semibold" style="color: rgb(231, 229, 228); font-weight: 600; font-style: normal; font-size: 14px;">Day streak</p>
+      <p id="streak-num" class="text-2xl font-bold text-white">0</p>
+     </div>
+    </div>
+   </section>
+   <div class="grid lg:grid-cols-5 gap-6"><!-- Left: Calendar + Coach avatar (the focus) -->
+    <div class="lg:col-span-3 space-y-6"><!-- Calendar -->
+     <section data-template-id="calendar-section" class="canva-section rounded-2xl p-5 shadow-sm border border-white/5" style="background: rgb(24, 22, 19);">
+      <div class="flex items-center justify-between mb-4"><button id="cal-prev-btn" data-template-id="cal-prev-btn" class="canva-button w-9 h-9 rounded-full flex items-center justify-center" aria-label="Previous month" style="background: rgb(41, 37, 36); color: rgb(251, 191, 36);"><i data-lucide="chevron-left" style="width:18px;height:18px;"></i></button>
+       <h2 id="cal-month" class="canva-text text-center text-white"></h2><button id="cal-next-btn" data-template-id="cal-next-btn" class="canva-button w-9 h-9 rounded-full flex items-center justify-center" aria-label="Next month" style="background: rgb(41, 37, 36); color: rgb(251, 191, 36);"><i data-lucide="chevron-right" style="width:18px;height:18px;"></i></button>
+      </div>
+      <div class="grid grid-cols-7 gap-1 mb-1 text-center text-xs font-semibold"><span data-template-id="wd-sun" class="canva-text" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 16px;">Sun</span><span data-template-id="wd-mon" class="canva-text" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 16px;">Mon</span><span data-template-id="wd-tue" class="canva-text" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 16px;">Tue</span><span data-template-id="wd-wed" class="canva-text" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 16px;">Wed</span><span data-template-id="wd-thu" class="canva-text" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 16px;">Thu</span><span data-template-id="wd-fri" class="canva-text" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 16px;">Fri</span><span data-template-id="wd-sat" class="canva-text" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 16px;">Sat</span>
+      </div>
+      <div id="cal-grid" class="grid grid-cols-7 gap-1 text-stone-300"></div>
+      <p data-template-id="cal-hint" class="canva-text text-xs mt-3 text-center" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 16px;">Tap the day of a meeting to wake your coach and share how it went.</p>
+     </section><!-- Coach avatar panel (replaces chat box) -->
+     <section data-template-id="coach-section" class="canva-section rounded-2xl shadow-lg border border-white/5 overflow-hidden" style="background: rgb(24, 22, 19);">
+      <div class="p-6 flex flex-col items-center"><!-- Avatar -->
+       <div id="coach-avatar" class="relative">
+        <div class="coach-halo absolute inset-0 rounded-full bg-amber-500/25 blur-xl"></div>
+        <svg class="coach-bob relative w-28 h-28" viewBox="0 0 120 120" role="img" aria-label="Career coach avatar"><circle cx="60" cy="60" r="52" fill="#2a2016" stroke="#f59e0b" stroke-width="2.5"></circle> <circle cx="60" cy="52" r="30" fill="#f3d9a8"></circle> <path d="M30 46 q30 -34 60 0 q-8 -22 -30 -22 q-22 0 -30 22Z" fill="#3b2a15"></path> <ellipse class="coach-eye" cx="49" cy="52" rx="4.2" ry="5.5" fill="#2a1c0e"></ellipse> <ellipse class="coach-eye" cx="71" cy="52" rx="4.2" ry="5.5" fill="#2a1c0e"></ellipse> <path d="M50 65 q10 9 20 0" fill="none" stroke="#b06a3a" stroke-width="3" stroke-linecap="round"></path> <path d="M38 88 q22 16 44 0 q2 12 -6 20 q-16 6 -32 0 q-8 -8 -6 -20Z" fill="#7c4a1e"></path>
+        </svg>
+       </div><!-- Speech bubble states (all editable text lives in config; JS toggles visibility) -->
+       <div class="speech-tail relative mt-5 w-full max-w-md rounded-2xl bg-white/6 border border-white/10 px-5 py-4" style="--tail:rgba(255,255,255,0.06)"><span data-template-id="coach-name-tag" class="canva-tag inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full mb-1.5 bg-amber-500/20 text-amber-300" style="background: rgb(58, 46, 18); color: rgb(252, 211, 77); font-weight: 400; font-style: normal; font-size: 16px;">Coach Ada</span> <!-- idle greeting -->
+        <div id="bubble-greeting" class="bubble-in">
+         <p data-template-id="coach-greeting" class="canva-text text-sm leading-relaxed" style="color: rgb(214, 211, 209); font-weight: 400; font-style: normal; font-size: 16px;">Hey there! I'm Ada, your career coach. Whenever a meeting wraps, tap that day on the calendar and I'll pop up to hear how it went.</p>
+        </div><!-- ask feedback -->
+        <div id="bubble-ask" class="bubble-in hidden">
+         <p data-template-id="coach-ask" class="canva-text text-sm leading-relaxed" style="color: rgb(214, 211, 209); font-weight: 400; font-style: normal; font-size: 16px;">So — how did that meeting go? Tell me what happened, what went well, and anything that felt tricky. I'll reflect it back with a personalized takeaway.</p>
+        </div><!-- thinking -->
+        <div id="bubble-thinking" class="hidden items-center gap-1.5 py-1"><span class="typing-dot w-2 h-2 rounded-full bg-amber-300"></span> <span class="typing-dot w-2 h-2 rounded-full bg-amber-300"></span> <span class="typing-dot w-2 h-2 rounded-full bg-amber-300"></span>
+        </div><!-- coach response (JS-filled headline/body/tip) -->
+        <div id="bubble-response" class="bubble-in hidden">
+         <p id="coach-response-headline" class="font-semibold text-white leading-snug text-sm" style="font-family:'Fraunces',serif;"></p>
+         <p id="coach-response-body" class="text-sm text-stone-300 mt-1.5 leading-relaxed"></p>
+         <div id="coach-response-tip" class="mt-2 pt-2 border-t border-white/5 items-start gap-2 hidden flex"><i data-lucide="lightbulb" style="width:14px;height:14px;" class="text-amber-400 mt-0.5 shrink-0"></i>
+          <p id="coach-response-tip-text" class="text-xs text-stone-400 italic"></p>
+         </div>
+        </div>
+       </div><!-- Reply composer -->
+       <form id="coach-form" class="w-full max-w-md mt-5 space-y-3">
+        <div>
+         <p data-template-id="focus-label" class="canva-text text-xs font-medium mb-2" style="color: rgb(168, 162, 158); font-weight: 500; font-style: normal; font-size: 12px;">What's your focus?</p>
+         <div class="flex flex-wrap gap-2"><button type="button" data-template-id="focus-growth" data-focus="Growth" class="canva-tag focus-chip rounded-full px-3 py-1.5 text-xs" style="background: rgb(58, 46, 18); color: rgb(252, 211, 77); font-weight: 400; font-style: normal; font-size: 16px;">Growth</button> <button type="button" data-template-id="focus-skills" data-focus="Skills" class="canva-tag focus-chip rounded-full px-3 py-1.5 text-xs" style="background: rgb(12, 42, 58); color: rgb(125, 211, 252); font-weight: 400; font-style: normal; font-size: 16px;">Skills</button> <button type="button" data-template-id="focus-network" data-focus="Networking" class="canva-tag focus-chip rounded-full px-3 py-1.5 text-xs" style="background: rgb(36, 26, 58); color: rgb(196, 181, 253); font-weight: 400; font-style: normal; font-size: 16px;">Networking</button> <button type="button" data-template-id="focus-leadership" data-focus="Leadership" class="canva-tag focus-chip rounded-full px-3 py-1.5 text-xs" style="background: rgb(12, 46, 34); color: rgb(110, 231, 183); font-weight: 400; font-style: normal; font-size: 16px;">Leadership</button> <button type="button" data-template-id="focus-wellbeing" data-focus="Wellbeing" class="canva-tag focus-chip rounded-full px-3 py-1.5 text-xs" style="background: rgb(58, 20, 32); color: rgb(253, 164, 175); font-weight: 400; font-style: normal; font-size: 16px;">Wellbeing</button>
+         </div>
+        </div>
+        <div><label for="entry-title" class="sr-only" data-template-id="coach-title-label" style="font-weight: 400; font-style: normal; font-size: 16px;">Meeting name</label> <input id="entry-title" type="text" class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/60" data-template-id="coach-title-input" placeholder="What meeting was this? — e.g. 1:1 with my manager" style="color: rgb(245, 245, 244); font-weight: 400; font-style: normal; font-size: 16px;">
+        </div>
+        <div class="flex items-end gap-2"><label for="coach-reply" class="sr-only" data-template-id="coach-reply-label" style="font-weight: 400; font-style: normal; font-size: 16px;">Your feedback</label> <textarea id="coach-reply" rows="2" class="flex-1 resize-none rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/60" data-template-id="coach-reply-input" style="color: rgb(245, 245, 244); font-weight: 400; font-style: normal; font-size: 16px;">Type your reply to the coach — how did the meeting go?</textarea> <button id="coach-send-btn" data-template-id="coach-send-btn" type="submit" class="canva-button shrink-0 rounded-lg px-4 py-2.5 font-semibold flex items-center gap-2 h-[54px]" style="background: rgb(217, 119, 6); color: rgb(255, 255, 255); font-weight: 600;"><span data-template-id="coach-send-text" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 14px;">Reply</span><i data-lucide="send" style="width:16px;height:16px;"></i></button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-center">
+         <div><label data-template-id="entry-date-label" for="entry-date" class="canva-text block text-[11px] font-medium mb-1" style="color: rgb(168, 162, 158); font-weight: 500; font-style: normal; font-size: 11px;">Meeting date</label> <input id="entry-date" type="date" class="w-full rounded-lg bg-white/5 border border-white/10 px-2 py-1.5 text-sm text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500/60">
+         </div>
+         <div class="col-span-2 sm:col-span-2"><label data-template-id="entry-mood-label" for="entry-mood" class="canva-text block text-[11px] font-medium mb-1" style="color: rgb(168, 162, 158); font-weight: 500; font-style: normal; font-size: 11px;">How are you feeling?</label>
+          <div class="flex items-center gap-2"><input id="entry-mood" type="range" min="1" max="5" value="3" class="flex-1"><span id="mood-value" class="text-lg" aria-live="polite">🙂</span>
+          </div>
+         </div>
+        </div>
+        <div class="flex items-center gap-2"><button id="analyze-btn" data-template-id="analyze-btn" type="button" class="canva-button rounded-lg px-3 py-2 text-sm font-semibold flex items-center gap-2" style="background: rgb(41, 37, 36); color: rgb(251, 191, 36); font-weight: 600; font-style: normal; font-size: 16px;">Analyze</button>
+        </div>
+       </form>
+       <p data-template-id="coach-disclaimer" class="canva-text text-[11px] text-center mt-4 max-w-md" style="color: rgb(87, 83, 78); font-weight: 400; font-style: normal; font-size: 11px;">Coaching feedback is generated on-device from your entries to guide reflection — not professional advice.</p>
+      </div>
+     </section>
+    </div><!-- Right: Entries -->
+    <div class="lg:col-span-2 space-y-6">
+     <section data-template-id="entries-section" class="canva-section rounded-2xl p-5 shadow-sm border border-white/5" style="background: rgb(24, 22, 19);">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+       <h2 data-template-id="entries-heading" class="canva-text" style="color: rgb(251, 191, 36); font-weight: 600; font-style: normal; font-size: 20px;">Your journey</h2><button id="clear-day-btn" class="hidden text-sm text-amber-400 hover:underline">Show all dates</button>
+      </div>
+      <div class="flex flex-wrap gap-2 mb-4"><button data-template-id="filter-all" data-filter="all" class="canva-tag chip rounded-full px-3 py-1 text-sm" style="background: rgb(41, 37, 36); color: rgb(214, 211, 209); font-weight: 400; font-style: normal; font-size: 16px;">All</button><button data-template-id="filter-goal" data-filter="goal" class="canva-tag chip rounded-full px-3 py-1 text-sm" style="background: rgb(58, 46, 18); color: rgb(252, 211, 77); font-weight: 400; font-style: normal; font-size: 16px;">Goals</button><button data-template-id="filter-todo" data-filter="todo" class="canva-tag chip rounded-full px-3 py-1 text-sm" style="background: rgb(12, 42, 58); color: rgb(125, 211, 252); font-weight: 400; font-style: normal; font-size: 16px;">To-dos</button><button data-template-id="filter-reflection" data-filter="reflection" class="canva-tag chip rounded-full px-3 py-1 text-sm" style="background: rgb(58, 20, 32); color: rgb(253, 164, 175); font-weight: 400; font-style: normal; font-size: 16px;">Reflections</button><button data-template-id="filter-event" data-filter="event" class="canva-tag chip rounded-full px-3 py-1 text-sm" style="background: rgb(12, 46, 34); color: rgb(110, 231, 183); font-weight: 400; font-style: normal; font-size: 16px;">Events</button>
+      </div>
+      <p data-template-id="entries-empty" id="entries-empty" class="canva-text text-center py-8" style="color: rgb(120, 113, 108); font-weight: 400; font-style: italic; font-size: 16px;">No reflections yet for this view. Tap a meeting day to wake your coach, or share your first check-in.</p>
+      <div id="entries-list" class="space-y-3"></div>
+     </section><!-- Weekly summary -->
+     <section data-template-id="weekly-section" class="canva-section rounded-2xl p-5 shadow-sm border border-white/5" style="background: rgb(24, 22, 19);">
+      <div class="flex flex-col gap-3 mb-4">
+       <div>
+        <h2 data-template-id="weekly-heading" class="canva-text" style="color: rgb(251, 191, 36); font-weight: 600; font-style: normal; font-size: 24px;">Weekly Coaching Summary</h2>
+        <p data-template-id="weekly-sub" class="canva-text text-sm mt-1" style="color: rgb(168, 162, 158); font-weight: 400; font-style: normal; font-size: 16px;">Synthesize the last 7 days into a coach-style recap and next step.</p>
+       </div><button id="weekly-generate-btn" data-template-id="weekly-generate-btn" type="button" class="canva-button rounded-lg px-4 py-2.5 font-semibold flex items-center justify-center gap-2" style="background: rgb(217, 119, 6); color: rgb(255, 255, 255); font-weight: 600;"><i data-lucide="wand-sparkles" style="width:16px;height:16px;"></i><span data-template-id="weekly-btn-text" class="canva-text" style="color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 14px;">Generate my week in review</span></button>
+      </div>
+      <p data-template-id="weekly-empty" id="weekly-empty" class="canva-text text-sm py-6 text-center" style="color: rgb(120, 113, 108); font-weight: 400; font-style: italic; font-size: 16px;">Tap the button to generate an encouraging summary of your week and a suggested next move.</p>
+      <div id="weekly-output" class="hidden rise-in rounded-xl bg-white/5 border border-white/10 p-5"></div>
+     </section>
+    </div>
+   </div><!-- Resources -->
+   <section data-template-id="resources-section" class="canva-section mt-6 rounded-2xl p-5 shadow-sm border border-white/5" style="background: rgb(24, 22, 19);">
+    <h2 data-template-id="resources-heading" class="canva-text mb-4" style="color: rgb(251, 191, 36); font-weight: 600; font-style: normal; font-size: 24px;">Grow your skills</h2>
+    <div class="grid sm:grid-cols-3 gap-4">
+     <article data-template-id="resource-1" class="canva-card rounded-xl overflow-hidden shadow-sm border border-white/5 flex flex-col" style="background: rgb(33, 29, 25);"><img data-template-id="resource-1-img" loading="lazy" class="canva-image w-full h-36 object-cover" src="https://images.pexels.com/photos/16282701/pexels-photo-16282701.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A contemplative man reading a book by warm light through a window at night">
+      <div class="p-4 flex flex-col flex-1">
+       <h3 data-template-id="resource-1-title" class="canva-text mb-1" style="color: rgb(245, 245, 244); font-weight: 600; font-style: normal; font-size: 18px;">Read &amp; learn</h3>
+       <p data-template-id="resource-1-desc" class="canva-text text-sm flex-1" style="color: rgb(168, 162, 158); font-weight: 400; font-style: normal; font-size: 16px;">Sharpen your knowledge with career advice articles and guides.</p><a href="https://www.themuse.com/advice" target="_blank" rel="noopener noreferrer" data-template-id="resource-1-link" class="canva-link text-sm font-semibold mt-3" style="color: rgb(251, 191, 36); font-weight: 400; font-style: normal; font-size: 16px;">Explore articles →</a>
+      </div>
+     </article>
+     <article data-template-id="resource-2" class="canva-card rounded-xl overflow-hidden shadow-sm border border-white/5 flex flex-col" style="background: rgb(33, 29, 25);"><img data-template-id="resource-2-img" loading="lazy" class="canva-image w-full h-36 object-cover" src="https://images.pexels.com/photos/5439478/pexels-photo-5439478.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A diverse team in a modern office collaborating on a business strategy using a whiteboard">
+      <div class="p-4 flex flex-col flex-1">
+       <h3 data-template-id="resource-2-title" class="canva-text mb-1" style="color: rgb(245, 245, 244); font-weight: 600; font-style: normal; font-size: 18px;">Build skills</h3>
+       <p data-template-id="resource-2-desc" class="canva-text text-sm flex-1" style="color: rgb(168, 162, 158); font-weight: 400; font-style: normal; font-size: 16px;">Practical tools for leadership, communication, and productivity.</p><a href="https://www.mindtools.com" target="_blank" rel="noopener noreferrer" data-template-id="resource-2-link" class="canva-link text-sm font-semibold mt-3" style="color: rgb(251, 191, 36); font-weight: 400; font-style: normal; font-size: 16px;">Browse tools →</a>
+      </div>
+     </article>
+     <article data-template-id="resource-3" class="canva-card rounded-xl overflow-hidden shadow-sm border border-white/5 flex flex-col" style="background: rgb(33, 29, 25);"><img data-template-id="resource-3-img" loading="lazy" class="canva-image w-full h-36 object-cover" src="https://images.pexels.com/photos/29708270/pexels-photo-29708270.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A man speaks confidently on stage during a professional presentation">
+      <div class="p-4 flex flex-col flex-1">
+       <h3 data-template-id="resource-3-title" class="canva-text mb-1" style="color: rgb(245, 245, 244); font-weight: 600; font-style: normal; font-size: 18px;">Get inspired</h3>
+       <p data-template-id="resource-3-desc" class="canva-text text-sm flex-1" style="color: rgb(168, 162, 158); font-weight: 400; font-style: normal; font-size: 16px;">Watch talks from leaders on navigating and shaping your career.</p><a href="https://www.ted.com/topics/career" target="_blank" rel="noopener noreferrer" data-template-id="resource-3-link" class="canva-link text-sm font-semibold mt-3" style="color: rgb(251, 191, 36); font-weight: 400; font-style: normal; font-size: 16px;">Watch talks →</a>
+      </div>
+     </article>
+    </div>
+   </section>
+   <footer data-template-id="footer-section" class="canva-footer text-center py-6" style="background: transparent;">
+    <p data-template-id="footer-note" class="canva-text text-sm" style="color: rgb(120, 113, 108); font-weight: 400; font-style: normal; font-size: 13px;">Your reflections and coaching notes are saved to a Canva Sheet — accessible anytime via the Data button.</p>
+   </footer>
+  </div><!-- Entry card template -->
+  <template id="entry-template">
+   <article data-template-id="entry-card" class="canva-card rounded-xl p-4 shadow-sm border border-white/5 fade-in">
+    <div class="flex items-start gap-3"><input type="checkbox" class="entry-check mt-1 w-5 h-5 accent-amber-500 shrink-0" aria-label="Mark complete">
+     <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 flex-wrap"><span class="entry-cat text-xs font-semibold px-2 py-0.5 rounded-full"></span><span class="entry-focus text-xs font-medium text-amber-400"></span><span class="entry-date text-xs text-stone-500"></span><span class="entry-mood ml-auto text-base"></span>
+      </div>
+      <p class="entry-title font-semibold text-white mt-1 break-words"></p>
+      <p class="entry-content text-sm text-stone-400 mt-1 break-words whitespace-pre-wrap"></p>
+     </div>
+     <div class="shrink-0 flex items-center gap-1"><button class="entry-del w-8 h-8 rounded-full flex items-center justify-center text-stone-500 hover:text-rose-400 hover:bg-rose-500/10" aria-label="Delete entry"><i data-lucide="trash-2" style="width:16px;height:16px;"></i></button><button class="entry-confirm hidden text-xs font-semibold text-rose-400 px-2">Confirm</button>
+     </div>
+    </div>
+   </article>
+  </template>
+  <div id="toast" class="toast fixed bottom-5 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none bg-black/90 text-white text-sm px-4 py-2 rounded-lg shadow-lg z-50 border border-white/10"></div>
+  <script>
+  lucide.createIcons();
+
+  const MAX = 999;
+  const CAT_META = {
+    goal:       { label: 'Goal',       cls: 'bg-amber-500/20 text-amber-300' },
+    todo:       { label: 'To-do',      cls: 'bg-sky-500/20 text-sky-300' },
+    reflection: { label: 'Reflection', cls: 'bg-rose-500/20 text-rose-300' },
+    event:      { label: 'Event',      cls: 'bg-emerald-500/20 text-emerald-300' }
+  };
+  const MOOD = { 1:'😞', 2:'😕', 3:'🙂', 4:'😄', 5:'🤩' };
+  const MOOD_WORD = { 1:'drained', 2:'uncertain', 3:'steady', 4:'energised', 5:'thriving' };
+
+  let entries = [];
+  let currentFilter = 'all';
+  let selectedFocus = 'Growth';
+  let selectedDate = null;
+  const today = new Date('2026-07-11T22:19:00Z');
+  let viewYear = today.getFullYear();
+  let viewMonth = today.getMonth();
+
+  const $ = s => document.querySelector(s);
+  const listEl = $('#entries-list');
+  const emptyEl = $('#entries-empty');
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(-4px)';
+    clearTimeout(t._h);
+    t._h = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%)'; }, 2600);
+  }
+
+  function isoDate(d) {
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    const [y,m,d] = iso.split('-').map(Number);
+    return new Date(y, m-1, d).toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  }
+
+  /* ---------- Coach avatar bubble states ---------- */
+  const bubbleGreeting = $('#bubble-greeting');
+  const bubbleAsk = $('#bubble-ask');
+  const bubbleThinking = $('#bubble-thinking');
+  const bubbleResponse = $('#bubble-response');
+  const avatar = $('#coach-avatar');
+
+  function showBubble(which) {
+    [bubbleGreeting, bubbleAsk, bubbleThinking, bubbleResponse].forEach(b => b.classList.add('hidden'));
+    which.classList.remove('hidden');
+    if (which !== bubbleThinking) {
+      which.classList.remove('bubble-in'); void which.offsetWidth; which.classList.add('bubble-in');
+    }
+  }
+  function wakeCoach() {
+    avatar.classList.remove('coach-wake'); void avatar.offsetWidth; avatar.classList.add('coach-wake');
+    showBubble(bubbleAsk);
+  }
+
+  /* ---------- Focus chips ---------- */
+  function setFocus(val) {
+    selectedFocus = val;
+    document.querySelectorAll('.focus-chip').forEach(c =>
+      c.classList.toggle('focus-active', c.dataset.focus === val));
+  }
+  document.querySelectorAll('.focus-chip').forEach(c =>
+    c.addEventListener('click', () => setFocus(c.dataset.focus)));
+
+  /* ---------- Mood slider ---------- */
+  const moodInput = $('#entry-mood');
+  moodInput.addEventListener('input', () => { $('#mood-value').textContent = MOOD[moodInput.value] || '🙂'; });
+  $('#entry-date').value = isoDate(today);
+
+  const replyEl = $('#coach-reply');
+  replyEl.addEventListener('input', () => {
+    replyEl.style.height = 'auto';
+    replyEl.style.height = Math.min(replyEl.scrollHeight, 140) + 'px';
+  });
+  replyEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#coach-form').requestSubmit(); }
+  });
+
+  /* ---------- Coaching text generators ---------- */
+  function dominantFocus() {
+    const c = {};
+    entries.forEach(e => { if (e.focus_area) c[e.focus_area] = (c[e.focus_area]||0)+1; });
+    let best = null, n = 0;
+    Object.entries(c).forEach(([k,v]) => { if (v > n) { n = v; best = k; } });
+    return best;
+  }
+  function computeStreak() {
+    const daysWith = new Set(entries.map(e => e.event_date).filter(Boolean));
+    let streak = 0;
+    let cur = new Date(today);
+    while (daysWith.has(isoDate(cur))) { streak++; cur.setDate(cur.getDate()-1); }
+    return streak;
+  }
+  function computeMomentum() {
+    if (!entries.length) return 0;
+    const now = today.getTime();
+    let recent = 0;
+    entries.forEach(e => {
+      const t = e.event_date ? new Date(e.event_date+'T12:00:00').getTime() : now;
+      const days = (now - t) / 86400000;
+      if (days >= 0 && days <= 14) recent++;
+    });
+    const completion = entries.filter(e => e.completed).length / entries.length;
+    const reflectRatio = entries.filter(e => e.category === 'reflection').length / entries.length;
+    const streak = computeStreak();
+    const raw = Math.min(recent, 10) * 4 + completion * 30 + reflectRatio * 15 + Math.min(streak, 5) * 3;
+    return Math.max(0, Math.min(100, Math.round(raw)));
+  }
+
+  function buildInsight(entry, totalCount) {
+    const mood = Number(entry.mood) || 3;
+    const focus = entry.focus_area || 'your growth';
+    const total = totalCount;
+    const streak = Math.max(computeStreak(), 1);
+    const notes = (entry.content || '').toLowerCase();
+
+    const headlineOptions = [
+      `Thanks for sharing how that meeting landed for you.`,
+      `Great — reflecting right after a meeting is where the growth happens.`,
+      `I appreciate you taking a beat to unpack that.`
+    ];
+    const headline = headlineOptions[total % headlineOptions.length];
+
+    let body = `You're feeling ${MOOD_WORD[mood]} about it. `;
+    if (mood >= 4) body += `That positive energy is a signal — carry what worked into your next ${focus} moment.`;
+    else if (mood <= 2) body += `Tough meetings carry lessons. Name one small thing you'd do differently in ${focus} next time.`;
+    else body += `Steady is still progress. Pick one takeaway from this meeting to act on for ${focus}.`;
+
+    if (notes.includes('interview') || notes.includes('presentation') || notes.includes('meeting') || notes.includes('call'))
+      body += ` Debriefing high-stakes moments like this is exactly how confidence compounds.`;
+    else if (notes.includes('stuck') || notes.includes('overwhelm') || notes.includes('blocked') || notes.includes('nervous'))
+      body += ` Naming the friction is the first step to loosening it — break it into one next action.`;
+
+    const tips = {
+      Growth: 'Tip: end today by naming one thing this meeting taught you about yourself.',
+      Skills: 'Tip: schedule 20 focused minutes tomorrow to practice what came up.',
+      Networking: 'Tip: follow up with one person from this meeting within 48 hours.',
+      Leadership: 'Tip: ask a teammate for one piece of feedback on how you showed up.',
+      Wellbeing: 'Tip: protect one recovery block on your calendar after intense meetings.'
+    };
+    const tip = tips[focus] || 'Tip: revisit this reflection in a week to see how far you\'ve come.';
+
+    return {
+      headline,
+      body: body + ` That's reflection #${total}${streak > 1 ? `, a ${streak}-day streak` : ''}.`,
+      tip
+    };
+  }
+
+  /* ---------- Coach response render ---------- */
+  function showCoachResponse(ins) {
+    $('#coach-response-headline').textContent = ins.headline;
+    $('#coach-response-body').textContent = ins.body;
+    const tipWrap = $('#coach-response-tip');
+    if (ins.tip) {
+      tipWrap.classList.remove('hidden');
+      $('#coach-response-tip-text').textContent = ins.tip;
+    } else {
+      tipWrap.classList.add('hidden');
+    }
+    showBubble(bubbleResponse);
+    lucide.createIcons();
+  }
+
+  /* ---------- Deeper analysis (into coach response bubble) ---------- */
+  $('#analyze-btn').addEventListener('click', () => {
+    if (!entries.length) { toast('Share a meeting reflection first to unlock analysis.'); return; }
+    const btn = $('#analyze-btn');
+    btn.disabled = true;
+    showBubble(bubbleThinking);
+    setTimeout(() => {
+      const moods = entries.map(e => Number(e.mood) || 3);
+      const avgMood = (moods.reduce((a,b)=>a+b,0) / moods.length);
+      const completion = Math.round((entries.filter(e=>e.completed).length / entries.length) * 100);
+      const focus = dominantFocus();
+      const reflections = entries.filter(e=>e.category==='reflection').length;
+      const streak = computeStreak();
+
+      const lines = [];
+      lines.push(avgMood >= 3.5
+        ? `Your average mood is ${avgMood.toFixed(1)}/5 — you're in a strong, positive stretch.`
+        : avgMood <= 2.5
+        ? `Your average mood is ${avgMood.toFixed(1)}/5. Be gentle with yourself and prioritise recovery this week.`
+        : `Your average mood is ${avgMood.toFixed(1)}/5 — steady. Look for one small lift you can create.`);
+      if (focus) lines.push(`You return most to ${focus} — that's your current growth arena, so double down.`);
+      lines.push(`${completion}% of your items are done. ${completion >= 60 ? 'Excellent execution.' : 'Try closing one open item today for a quick win.'}`);
+      lines.push(`${reflections} reflection${reflections===1?'':'s'} logged${streak>1?`, with a ${streak}-day streak`:''} — this is quietly compounding your self-awareness.`);
+
+      showCoachResponse({
+        headline: 'Here\'s what I\'m seeing across all your meeting reflections',
+        body: lines.join(' '),
+        tip: ''
+      });
+      btn.disabled = false;
+    }, 650);
+  });
+
+  /* ---------- Weekly summary ---------- */
+  $('#weekly-generate-btn').addEventListener('click', () => {
+    const out = $('#weekly-output');
+    const btn = $('#weekly-generate-btn');
+    const cutoff = new Date(today); cutoff.setDate(cutoff.getDate()-7);
+    const week = entries.filter(e => e.event_date && new Date(e.event_date+'T12:00:00') >= cutoff);
+
+    if (!entries.length) { toast('Share some meeting reflections first to generate a summary.'); return; }
+    btn.disabled = true;
+    setTimeout(() => {
+      $('#weekly-empty').style.display = 'none';
+      const focus = dominantFocus() || 'your goals';
+      const done = week.filter(e=>e.completed).length;
+      const moods = week.map(e=>Number(e.mood)||3);
+      const avg = moods.length ? (moods.reduce((a,b)=>a+b,0)/moods.length) : 0;
+      const streak = computeStreak();
+
+      const lead = week.length
+        ? `This week you reflected ${week.length} time${week.length===1?'':'s'}, staying most focused on <span class="text-amber-400 font-semibold">${focus}</span>.`
+        : `It's been a quieter week — no reflections in the last 7 days. That's okay; a quick post-meeting check-in today can restart your momentum.`;
+      const moodLine = moods.length
+        ? ` Your energy averaged ${avg.toFixed(1)}/5 — ${avg>=3.5?'a genuinely positive stretch.':avg<=2.5?'a demanding phase, so protect your recovery.':'steady and sustainable.'}`
+        : '';
+      const doneLine = done ? ` You closed out ${done} item${done===1?'':'s'} — proof your intentions are turning into action.` : '';
+      const next = week.length
+        ? `<b class="text-amber-300">Suggested next step:</b> Pick one ${focus} action from this week's meetings and schedule it now while it's fresh.`
+        : `<b class="text-amber-300">Suggested next step:</b> After your next meeting, tell the coach one thing that went well.`;
+
+      out.innerHTML =
+        `<p class="text-sm text-amber-300 font-semibold mb-2" style="font-family:'Fraunces',serif;">Your week in review${streak>1?` · ${streak}-day streak 🔥`:''}</p>`
+        + `<p class="text-sm text-stone-300 leading-relaxed mb-3">${lead}${moodLine}${doneLine}</p>`
+        + `<div class="flex items-start gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 p-3"><i data-lucide="target" style="width:16px;height:16px;" class="text-amber-400 mt-0.5 shrink-0"></i><p class="text-sm text-stone-300">${next}</p></div>`;
+      out.classList.remove('hidden');
+      out.classList.remove('rise-in'); void out.offsetWidth; out.classList.add('rise-in');
+      lucide.createIcons();
+      btn.disabled = false;
+    }, 550);
+  });
+
+  /* ---------- Calendar ---------- */
+  function renderCalendar() {
+    const grid = $('#cal-grid');
+    grid.innerHTML = '';
+    $('#cal-month').textContent = new Date(viewYear, viewMonth, 1)
+      .toLocaleDateString('en-US', { month:'long', year:'numeric' });
+
+    const first = new Date(viewYear, viewMonth, 1).getDay();
+    const days = new Date(viewYear, viewMonth+1, 0).getDate();
+    const counts = {};
+    entries.forEach(e => { if (e.event_date) counts[e.event_date] = (counts[e.event_date]||0)+1; });
+
+    for (let i=0;i<first;i++) grid.appendChild(document.createElement('div'));
+    for (let d=1; d<=days; d++) {
+      const iso = viewYear + '-' + String(viewMonth+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cal-day rounded-lg text-sm flex flex-col items-center justify-center relative hover:bg-white/5 transition';
+      const isToday = iso === isoDate(today);
+      const isSel = iso === selectedDate;
+      if (isSel) cell.className += ' bg-amber-600 text-white hover:bg-amber-600';
+      else if (isToday) cell.className += ' ring-1 ring-amber-400';
+      cell.innerHTML = '<span>'+d+'</span>' + (counts[iso] ? '<span class="w-1.5 h-1.5 rounded-full mt-0.5 '+(isSel?'bg-white':'bg-amber-400')+'"></span>' : '');
+      cell.addEventListener('click', () => {
+        selectedDate = (selectedDate === iso) ? null : iso;
+        $('#entry-date').value = iso;
+        $('#clear-day-btn').classList.toggle('hidden', !selectedDate);
+        renderCalendar();
+        renderEntries();
+        if (selectedDate) { wakeCoach(); replyEl.focus({ preventScroll:true }); }
+      });
+      grid.appendChild(cell);
+    }
+  }
+  $('#cal-prev-btn').addEventListener('click', () => { viewMonth--; if (viewMonth<0){viewMonth=11;viewYear--;} renderCalendar(); });
+  $('#cal-next-btn').addEventListener('click', () => { viewMonth++; if (viewMonth>11){viewMonth=0;viewYear++;} renderCalendar(); });
+
+  /* ---------- Filters ---------- */
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      currentFilter = chip.dataset.filter;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('chip-active'));
+      chip.classList.add('chip-active');
+      renderEntries();
+    });
+  });
+
+  /* ---------- Entries render ---------- */
+  function visibleEntries() {
+    return entries
+      .filter(e => currentFilter === 'all' || e.category === currentFilter)
+      .filter(e => !selectedDate || e.event_date === selectedDate)
+      .sort((a,b) => (a.event_date||'').localeCompare(b.event_date||''));
+  }
+
+  function fillCard(el, e) {
+    el.dataset.id = e.__backendId;
+    const cat = CAT_META[e.category] || CAT_META.reflection;
+    const catEl = el.querySelector('.entry-cat');
+    catEl.textContent = cat.label;
+    catEl.className = 'entry-cat text-xs font-semibold px-2 py-0.5 rounded-full ' + cat.cls;
+    el.querySelector('.entry-focus').textContent = e.focus_area ? '• ' + e.focus_area : '';
+    el.querySelector('.entry-date').textContent = fmtDate(e.event_date);
+    el.querySelector('.entry-mood').textContent = MOOD[e.mood] || '';
+    const titleEl = el.querySelector('.entry-title');
+    titleEl.textContent = e.title;
+    titleEl.classList.toggle('line-through', !!e.completed);
+    titleEl.classList.toggle('text-stone-500', !!e.completed);
+    el.querySelector('.entry-content').textContent = e.content || '';
+    el.querySelector('.entry-check').checked = !!e.completed;
+  }
+
+  function createCard(e) {
+    const node = document.getElementById('entry-template').content.firstElementChild.cloneNode(true);
+    fillCard(node, e);
+
+    node.querySelector('.entry-check').addEventListener('change', async (ev) => {
+      const rec = entries.find(x => x.__backendId === e.__backendId);
+      if (!rec) return;
+      const box = ev.target; box.disabled = true;
+      const updated = { ...rec, completed: box.checked, status: box.checked ? 'done' : 'open' };
+      const res = await window.dataSdk.update(updated);
+      box.disabled = false;
+      if (res.isError) { box.checked = !box.checked; toast('Could not update. Try again.'); }
+    });
+
+    const delBtn = node.querySelector('.entry-del');
+    const confirmBtn = node.querySelector('.entry-confirm');
+    let tid;
+    delBtn.addEventListener('click', () => {
+      confirmBtn.classList.remove('hidden'); delBtn.classList.add('hidden');
+      tid = setTimeout(() => { confirmBtn.classList.add('hidden'); delBtn.classList.remove('hidden'); }, 3000);
+    });
+    confirmBtn.addEventListener('click', async () => {
+      clearTimeout(tid);
+      const rec = entries.find(x => x.__backendId === e.__backendId);
+      if (!rec) return;
+      confirmBtn.textContent = '…'; confirmBtn.disabled = true;
+      const res = await window.dataSdk.delete(rec);
+      if (res.isError) { confirmBtn.textContent = 'Confirm'; confirmBtn.disabled = false; toast('Could not delete. Try again.'); }
+    });
+    return node;
+  }
+
+  function renderEntries() {
+    const items = visibleEntries();
+    emptyEl.style.display = items.length ? 'none' : 'block';
+    const existing = new Map([...listEl.children].map(el => [el.dataset.id, el]));
+    const order = [];
+    items.forEach(e => {
+      let el = existing.get(e.__backendId);
+      if (el) { fillCard(el, e); existing.delete(e.__backendId); }
+      else el = createCard(e);
+      order.push(el);
+    });
+    existing.forEach(el => el.remove());
+    order.forEach(el => listEl.appendChild(el));
+    lucide.createIcons();
+  }
+
+  function renderSnapshot() {
+    $('#reflections-num').textContent = entries.filter(e => e.category === 'reflection').length;
+    $('#streak-num').textContent = computeStreak();
+    const m = computeMomentum();
+    $('#momentum-num').textContent = m;
+    $('#momentum-ring').setAttribute('stroke-dashoffset', String(100 - m));
+  }
+
+  /* ---------- Coach reply submit ---------- */
+  $('#coach-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const reply = replyEl.value.trim();
+    if (!reply) { toast('Tell the coach how your meeting went.'); return; }
+    if (entries.length >= MAX) { toast('Limit of 999 reflections reached. Delete some first.'); return; }
+
+    const btn = $('#coach-send-btn');
+    btn.disabled = true;
+
+    const titleVal = $('#entry-title').value.trim();
+    const draft = {
+      type: 'reflection',
+      title: titleVal || 'Post-meeting reflection',
+      content: reply,
+      category: 'reflection',
+      status: 'open',
+      mood: Number($('#entry-mood').value),
+      linked_event: titleVal || 'Meeting',
+      event_date: $('#entry-date').value || isoDate(today),
+      completed: false,
+      focus_area: selectedFocus,
+      created_at: new Date().toISOString()
+    };
+
+    const ins = buildInsight(draft, entries.length + 1);
+    draft.insight = ins.headline + ' ' + ins.tip;
+
+    // Coach "thinks" then replies
+    showBubble(bubbleThinking);
+
+    const res = await window.dataSdk.create(draft);
+    btn.disabled = false;
+    if (res.isOk) {
+      $('#entry-title').value = '';
+      replyEl.value = ''; replyEl.style.height = 'auto';
+      $('#entry-date').value = selectedDate || isoDate(today);
+      $('#entry-mood').value = 3; $('#mood-value').textContent = '🙂';
+      setTimeout(() => showCoachResponse(ins), 700);
+    } else {
+      showBubble(bubbleAsk);
+      toast('Could not save. Try again.');
+    }
+  });
+
+  /* ---------- Data SDK ---------- */
+  const handler = {
+    onDataChanged(data) {
+      entries = data || [];
+      renderCalendar();
+      renderEntries();
+      renderSnapshot();
+    }
+  };
+
+  (async () => {
+    setFocus('Growth');
+    showBubble(bubbleGreeting);
+    renderCalendar();
+    const init = await window.dataSdk.init(handler);
+    if (init.isError) toast('Could not connect to your Canva Sheet.');
+  })();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a19b4cb1d33459f1',t:'MTc4MzgwOTUxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>

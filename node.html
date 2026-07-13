@@ -1,0 +1,93 @@
+<-- node graph -->
+<div class="relative w-full stage overflow-hidden bg-[radial-gradient(circle_at_50%_40%,_rgb(22,22,28)_0%,_rgb(11,11,15)_70%)]">
+
+  <svg id="graph-canvas" viewBox="0 0 800 650" aria-label="Reflection constellation graph" class="w-full h-full block touch-action-none cursor-grab active:cursor-grabbing">
+    
+    <g id="graph-links" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" stroke-dasharray="3 4">
+      <line x1="400" y1="300" x2="250" y2="180" /> <line x1="400" y1="300" x2="580" y2="220" /> <line x1="400" y1="300" x2="420" y2="480" /> <line x1="250" y1="180" x2="150" y2="120" />
+      <line x1="250" y1="180" x2="180" y2="260" />
+      <line x1="250" y1="180" x2="280" y2="80" />
+      
+      <line x1="580" y1="220" x2="680" y2="160" />
+      <line x1="580" y1="220" x2="640" y2="320" />
+      <line x1="580" y1="220" x2="520" y2="130" />
+
+      <line x1="420" y1="480" x2="320" y2="530" />
+      <line x1="420" y1="480" x2="520" y2="540" />
+    </g>
+
+    <g id="graph-nodes">
+      
+      <g transform="translate(400, 300)" class="cursor-pointer">
+        <circle r="22" fill="rgba(45, 212, 191, 0.2)" />
+        <circle r="14" fill="#2dd4bf" class="center-glow" />
+        <text y="-28" text-anchor="middle" fill="#2dd4bf" font-weight="600" class="text-xs tracking-wider" style="font-family: 'DM Sans', sans-serif;">COACH ADA</text>
+      </g>
+
+      <g transform="translate(250, 180)" class="cursor-pointer">
+        <circle r="16" fill="rgba(199, 210, 229, 0.15)" />
+        <circle r="10" fill="#c7d2e5" class="hub-glow" />
+        <text y="-18" text-anchor="middle" fill="#c7d2e5" font-weight="500" class="text-xs" style="font-family: 'DM Sans', sans-serif;">Growth</text>
+      </g>
+
+      <g transform="translate(580, 220)" class="cursor-pointer">
+        <circle r="16" fill="rgba(199, 210, 229, 0.15)" />
+        <circle r="10" fill="#c7d2e5" class="hub-glow" />
+        <text y="-18" text-anchor="middle" fill="#c7d2e5" font-weight="500" class="text-xs" style="font-family: 'DM Sans', sans-serif;">Skills</text>
+      </g>
+
+      <g transform="translate(420, 480)" class="cursor-pointer">
+        <circle r="16" fill="rgba(199, 210, 229, 0.15)" />
+        <circle r="10" fill="#c7d2e5" class="hub-glow" />
+        <text y="-18" text-anchor="middle" fill="#c7d2e5" font-weight="500" class="text-xs" style="font-family: 'DM Sans', sans-serif;">Leadership</text>
+      </g>
+
+      <g transform="translate(150, 120)" class="cursor-pointer">
+        <circle r="6" fill="#f0526b" class="node-glow" />
+        <text x="12" y="4" fill="#94a3b8" class="text-[10px]" style="font-family: 'DM Sans', sans-serif;">1:1 Journaling</text>
+      </g>
+      <g transform="translate(180, 260)" class="cursor-pointer">
+        <circle r="6" fill="#f0526b" class="node-glow" />
+        <text x="12" y="4" fill="#94a3b8" class="text-[10px]" style="font-family: 'DM Sans', sans-serif;">Habit Review</text>
+      </g>
+      <g transform="translate(280, 80)" class="cursor-pointer">
+        <circle r="6" fill="#f0526b" class="node-glow" />
+        <text x="12" y="4" fill="#94a3b8" class="text-[10px]" style="font-family: 'DM Sans', sans-serif;">Q3 Goals Set</text>
+      </g>
+
+      <g transform="translate(680, 160)" class="cursor-pointer">
+        <circle r="6" fill="#f0526b" class="node-glow" />
+        <text x="12" y="4" fill="#94a3b8" class="text-[10px]" style="font-family: 'DM Sans', sans-serif;">Code Review</text>
+      </g>
+      <g transform="translate(640, 320)" class="cursor-pointer">
+        <circle r="6" fill="#f0526b" class="node-glow" />
+        <text x="12" y="4" fill="#94a3b8" class="text-[10px]" style="font-family: 'DM Sans', sans-serif;">Tech Demo</text>
+      </g>
+      <g transform="translate(520, 130)" class="cursor-pointer">
+        <circle r="6" fill="#f0526b" class="node-glow" />
+        <text x="12" y="4" fill="#94a3b8" class="text-[10px]" style="font-family: 'DM Sans', sans-serif;">Design Spike</text>
+      </g>
+
+      <g transform="translate(320, 530)" class="cursor-pointer">
+        <circle r="6" fill="#f0526b" class="node-glow" />
+        <text x="12" y="4" fill="#94a3b8" class="text-[10px]" style="font-family: 'DM Sans', sans-serif;">Mentoring Session</text>
+      </g>
+      <g transform="translate(520, 540)" class="cursor-pointer">
+        <circle r="6" fill="#f0526b" class="node-glow" />
+        <text x="12" y="4" fill="#94a3b8" class="text-[10px]" style="font-family: 'DM Sans', sans-serif;">Project Kickoff</text>
+      </g>
+
+    </g>
+  </svg>
+
+  <div class="absolute bottom-3 left-3 sm:left-5 z-20 glass rounded-2xl px-4 py-3 max-w-[70vw]">
+    <p data-template-id="legend-heading" class="canva-text text-[11px] font-semibold mb-2" style="color: rgb(226, 232, 240); font-weight: 600; font-style: normal; font-size: 11px;">Constellation legend</p>
+    <div class="flex flex-wrap gap-x-3 gap-y-1.5">
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f0526b"></span><span class="canva-text text-[11px]" style="color: rgb(203, 213, 225); font-weight: 400; font-style: normal; font-size: 11px;">Reflection</span></span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#c7d2e5"></span><span class="canva-text text-[11px]" style="color: rgb(203, 213, 225); font-weight: 400; font-style: normal; font-size: 11px;">Focus hub</span></span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#2dd4bf"></span><span class="canva-text text-[11px]" style="color: rgb(203, 213, 225); font-weight: 400; font-style: normal; font-size: 11px;">Coach Ada</span></span>
+    </div>
+    <p data-template-id="graph-hint" class="canva-text text-[10px] mt-2" style="color: rgb(100, 116, 139); font-weight: 400; font-style: normal; font-size: 11px;">Tap a focus hub to isolate its cluster · tap empty space to reset.</p>
+  </div>
+
+</div>
